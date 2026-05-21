@@ -13,7 +13,7 @@ export default registerAs('database', () => ({
   database: process.env.DB_DATABASE || 'demo',
   synchronize: process.env.DB_SYNCHRONIZE === 'true',
   logging: process.env.DB_LOGGING === 'true',
-  enabled: process.env.MYSQL_ENABLED !== 'false',
+  enabled: process.env.MYSQL_ENABLED === 'true',
   extra: {
     connectionLimit: 10,
     maxIdle: 10,

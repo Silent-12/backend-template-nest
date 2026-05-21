@@ -2,6 +2,8 @@ import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 import { TypeOrmModule } from '@nestjs/typeorm'
 import { ThrottlerModule } from '@nestjs/throttler'
+import { config } from 'dotenv'
+import { resolve } from 'path'
 import appConfig from './config/app.config.js'
 import databaseConfig from './config/database.config.js'
 import redisConfig from './config/redis.config.js'
@@ -11,6 +13,37 @@ import { LoggingMiddleware } from './common/middleware/logging.middleware.js'
 import { RedisService } from './common/redis/redis.service.js'
 import { HealthController } from './health/health.controller.js'
 import { DatabaseConfig } from './common/types/database.js'
+
+config({ path: resolve(process.cwd(), '.env') })
+config({ path: resolve(process.cwd(), '.env.local'), override: true })
+
+const isMysqlEnabled = process.env.MYSQL_ENABLED === 'true'
+
+/**
+ * TypeORM 数据库模块工厂
+ * @description 仅 MYSQL_ENABLED 为 true 时创建 TypeORM 连接配置
+ */
+const typeOrmModule = isMysqlEnabled
+  ? TypeOrmModule.forRootAsync({
+      imports: [ConfigModule],
+      useFactory: (configService: ConfigService) => {
+        const dbConfig = configService.get('database') as DatabaseConfig
+        return {
+          type: 'mysql',
+          host: dbConfig.host,
+          port: dbConfig.port,
+          username: dbConfig.username,
+          password: dbConfig.password,
+          database: dbConfig.database,
+          synchronize: dbConfig.synchronize,
+          logging: dbConfig.logging,
+          extra: dbConfig.extra,
+          namingStrategy: new SnakeNamingStrategy(),
+        }
+      },
+      inject: [ConfigService],
+    })
+  : []
 
 /**
  * 应用根模块
@@ -44,38 +77,21 @@ import { DatabaseConfig } from './common/types/database.js'
     }),
     /**
      * TypeORM 数据库模块
-     * 配置 MySQL 数据库连接和选项
+     * 配置 MySQL 数据库连接和选项（仅 MYSQL_ENABLED 为 true 时启用）
      */
-    TypeOrmModule.forRootAsync({
-      imports: [ConfigModule],
-      useFactory: (configService: ConfigService) => {
-        const dbConfig = configService.get('database') as DatabaseConfig
-        return {
-          type: 'mysql',
-          host: dbConfig.host,
-          port: dbConfig.port,
-          username: dbConfig.username,
-          password: dbConfig.password,
-          database: dbConfig.database,
-          synchronize: dbConfig.synchronize,
-          logging: dbConfig.logging,
-          extra: dbConfig.extra,
-          namingStrategy: new SnakeNamingStrategy(),
-        }
-      },
-      inject: [ConfigService],
-    }),
-  ],
+    typeOrmModule,
+  ].flat(),
   controllers: [HealthController], // 注册应用控制器
   providers: [DatabaseHealthService, RedisService], // 注册服务提供者
 })
 export class AppModule implements NestModule {
   /**
    * 配置中间件
-   * @param consumer 中间件消费者，用于注册和配置中间件
+   * @param consumer 中间件消费者，用于注册和配置中间件 （仅在 HTTP_LOG_ENABLED 为 true 时启用）
    */
   configure(consumer: MiddlewareConsumer): void {
-    // 为所有路由应用日志中间件
+    const httpLogEnabled = process.env.HTTP_LOG_ENABLED === 'true'
+    if (!httpLogEnabled) return
     consumer.apply(LoggingMiddleware).forRoutes('*')
   }
 }
