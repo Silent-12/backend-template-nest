@@ -20,8 +20,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const response = ctx.getResponse<Response>()
     const request = ctx.getRequest<Request>()
 
-    // 忽略 favicon.ico 请求的 404 错误，避免日志噪音
-    if (request.url === '/favicon.ico') {
+    // 放行指定路径,直接响应 204 ,避免日志噪音
+    const allowedPaths = ['/favicon.ico', '/']
+    if (allowedPaths.includes(request.url)) {
       response.status(HttpStatus.NO_CONTENT).end()
       return
     }
