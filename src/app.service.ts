@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common'
 
 @Injectable()
 export class AppService {
@@ -7,7 +7,7 @@ export class AppService {
    * @return {object} 返回包含消息体的对象
    */
   getHello(): { message: string } {
-    return { message: 'Hello World! This is a GET request.' };
+    return { message: 'Hello World! This is a GET request.' }
   }
 
   /**
@@ -17,9 +17,9 @@ export class AppService {
    * @return {object} 返回包含问候消息的对象
    */
   postHello(body: { name: string }): { message: string } {
-    if (!body || !body.name) {
-      return { message: 'Hello! Please provide a name in the request body.' };
+    if (!body?.name) {
+      return { message: 'Hello! Please provide a name in the request body.' }
     }
-    return { message: `Hello ${body.name}! This is a POST request.` };
+    return { message: `Hello ${body.name}! This is a POST request.` }
   }
 }

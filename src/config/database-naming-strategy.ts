@@ -1,5 +1,6 @@
-import { DefaultNamingStrategy, NamingStrategyInterface } from 'typeorm';
-import { snakeCase } from 'typeorm/util/StringUtils';
+import type { NamingStrategyInterface } from 'typeorm'
+import { DefaultNamingStrategy } from 'typeorm'
+import { snakeCase } from 'typeorm/util/StringUtils'
 
 /**
  * 蛇形命名策略
@@ -13,7 +14,7 @@ export class SnakeNamingStrategy extends DefaultNamingStrategy implements Naming
    * @returns 转换后的表名
    */
   tableName(entityName: string, customName: string): string {
-    return customName || snakeCase(entityName);
+    return customName || snakeCase(entityName)
   }
 
   /**
@@ -24,7 +25,7 @@ export class SnakeNamingStrategy extends DefaultNamingStrategy implements Naming
    * @returns 转换后的列名
    */
   columnName(propertyName: string, customName: string, embeddedPrefixes: string[]): string {
-    return snakeCase(embeddedPrefixes.join('_')) + (customName || snakeCase(propertyName));
+    return snakeCase(embeddedPrefixes.join('_')) + (customName || snakeCase(propertyName))
   }
 
   /**
@@ -33,7 +34,7 @@ export class SnakeNamingStrategy extends DefaultNamingStrategy implements Naming
    * @returns 转换后的关系列名
    */
   relationName(propertyName: string): string {
-    return snakeCase(propertyName);
+    return snakeCase(propertyName)
   }
 
   /**
@@ -43,8 +44,8 @@ export class SnakeNamingStrategy extends DefaultNamingStrategy implements Naming
    * @returns 转换后的外键列名
    */
   foreignKeyName(tableName: string, columnNames: string[]): string {
-    const columnPart = columnNames.join('_');
-    return snakeCase(`${tableName}_${columnPart}_fk`);
+    const columnPart = columnNames.join('_')
+    return snakeCase(`${tableName}_${columnPart}_fk`)
   }
 
   /**
@@ -54,7 +55,7 @@ export class SnakeNamingStrategy extends DefaultNamingStrategy implements Naming
    * @returns 转换后的索引名
    */
   indexName(tableName: string, columns: string[]): string {
-    return snakeCase(`${tableName}_${columns.join('_')}_idx`);
+    return snakeCase(`${tableName}_${columns.join('_')}_idx`)
   }
 
   /**
@@ -64,6 +65,6 @@ export class SnakeNamingStrategy extends DefaultNamingStrategy implements Naming
    * @returns 转换后的唯一约束名
    */
   uniqueConstraintName(tableName: string, columns: string[]): string {
-    return snakeCase(`${tableName}_${columns.join('_')}_unique`);
+    return snakeCase(`${tableName}_${columns.join('_')}_unique`)
   }
 }

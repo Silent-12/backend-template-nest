@@ -1,5 +1,5 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
-import { AppService } from './app.service';
+import { Body, Controller, Get, Post } from '@nestjs/common'
+import { AppService } from './app.service'
 
 @Controller()
 export class AppController {
@@ -11,7 +11,7 @@ export class AppController {
    */
   @Get('hello')
   getHello(): { message: string } {
-    return this.appService.getHello();
+    return this.appService.getHello()
   }
 
   /**
@@ -22,6 +22,6 @@ export class AppController {
    */
   @Post('hello')
   postHello(@Body() body: { name: string }): { message: string } {
-    return this.appService.postHello(body);
+    return this.appService.postHello(body)
   }
 }

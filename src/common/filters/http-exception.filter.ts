@@ -1,16 +1,16 @@
-import { ExceptionFilter, Catch, ArgumentsHost, Logger } from '@nestjs/common';
-import { Request, Response } from 'express';
-import { generateTraceId } from '../utils/trace-id.util';
+import { ExceptionFilter, Catch, ArgumentsHost, Logger } from '@nestjs/common'
+import { Request, Response } from 'express'
+import { generateTraceId } from '../utils/trace-id.util'
 
 /**
  * 统一异常响应接口
  */
 interface ErrorResponse {
-  statusCode: number;
-  timestamp: string;
-  path: string;
-  message: string;
-  traceId: string;
+  statusCode: number
+  timestamp: string
+  path: string
+  message: string
+  traceId: string
 }
 
 /**
@@ -19,7 +19,7 @@ interface ErrorResponse {
  */
 @Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
-  private readonly logger = new Logger(HttpExceptionFilter.name);
+  private readonly logger = new Logger(HttpExceptionFilter.name)
 
   /**
    * 捕获并处理 HTTP 异常
@@ -27,36 +27,33 @@ export class HttpExceptionFilter implements ExceptionFilter {
    * @param host 参数宿主
    */
   catch(exception: unknown, host: ArgumentsHost): void {
-    const ctx = host.switchToHttp();
-    const response = ctx.getResponse<Response>();
-    const request = ctx.getRequest<Request>();
+    const ctx = host.switchToHttp()
+    const response = ctx.getResponse<Response>()
+    const request = ctx.getRequest<Request>()
 
-    const traceId = generateTraceId();
-    let status = 500;
-    let message = '服务器内部错误';
+    const traceId = generateTraceId()
+    let status = 500
+    let message = '服务器内部错误'
 
     if (exception instanceof Error) {
       const httpException = exception as Error & {
-        getStatus?: () => number;
-        getMessage?: () => string;
-        response?: unknown;
-      };
+        getStatus?: () => number
+        getMessage?: () => string
+        response?: unknown
+      }
 
       if (typeof httpException.getStatus === 'function') {
-        status = httpException.getStatus();
+        status = httpException.getStatus()
       }
 
       if (typeof httpException.getMessage === 'function') {
-        message = httpException.getMessage();
+        message = httpException.getMessage()
       } else {
-        message = httpException.message;
+        message = httpException.message
       }
 
       // 内部记录详细错误信息（包含 traceId）
-      this.logger.error(
-        `[${traceId}] HTTP Exception: ${message} at ${request.url}`,
-        exception.stack,
-      );
+      this.logger.error(`[${traceId}] HTTP Exception: ${message} at ${request.url}`, exception.stack)
     }
 
     // 对外返回统一错误响应（不暴露详细错误）
@@ -66,8 +63,8 @@ export class HttpExceptionFilter implements ExceptionFilter {
       path: request.url,
       message: message || '请求处理失败',
       traceId,
-    };
+    }
 
-    response.status(status).json(errorResponse);
+    response.status(status).json(errorResponse)
   }
 }

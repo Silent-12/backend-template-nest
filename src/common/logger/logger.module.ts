@@ -1,7 +1,7 @@
-import { Module } from '@nestjs/common';
-import { WinstonModule } from 'nest-winston';
-import { winstonConfig } from './logger.config';
-import { LoggerService } from './logger.service';
+import { Module } from '@nestjs/common'
+import { WinstonModule } from 'nest-winston'
+import { winstonConfig } from './logger.config'
+import { LoggerService } from './logger.service'
 
 /**
  * 日志模块

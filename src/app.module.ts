@@ -1,17 +1,17 @@
-import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { ConfigModule, ConfigService } from '@nestjs/config';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { ThrottlerModule } from '@nestjs/throttler';
-import appConfig from './config/app.config';
-import databaseConfig from './config/database.config';
-import redisConfig from './config/redis.config';
-import { SnakeNamingStrategy } from './config/database-naming-strategy';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { DatabaseHealthService } from './common/database/database.health.service';
-import { LoggingMiddleware } from './common/middleware/logging.middleware';
-import { RedisService } from './common/redis/redis.service';
-import { HealthController } from './health/health.controller';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common'
+import { ConfigModule, ConfigService } from '@nestjs/config'
+import { TypeOrmModule } from '@nestjs/typeorm'
+import { ThrottlerModule } from '@nestjs/throttler'
+import appConfig from './config/app.config'
+import databaseConfig from './config/database.config'
+import redisConfig from './config/redis.config'
+import { SnakeNamingStrategy } from './config/database-naming-strategy'
+import { AppController } from './app.controller'
+import { AppService } from './app.service'
+import { DatabaseHealthService } from './common/database/database.health.service'
+import { LoggingMiddleware } from './common/middleware/logging.middleware'
+import { RedisService } from './common/redis/redis.service'
+import { HealthController } from './health/health.controller'
 
 /**
  * 应用根模块
@@ -51,19 +51,19 @@ import { HealthController } from './health/health.controller';
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => {
         const dbConfig = configService.get('database') as {
-          host: string;
-          port: number;
-          username: string;
-          password: string;
-          database: string;
-          synchronize: boolean;
-          logging: boolean;
+          host: string
+          port: number
+          username: string
+          password: string
+          database: string
+          synchronize: boolean
+          logging: boolean
           extra: {
-            connectionLimit: number;
-            maxIdle: number;
-            idleTimeout: number;
-          };
-        };
+            connectionLimit: number
+            maxIdle: number
+            idleTimeout: number
+          }
+        }
         return {
           type: 'mysql', // 数据库类型
           host: dbConfig.host, // 数据库主机地址
@@ -75,7 +75,7 @@ import { HealthController } from './health/health.controller';
           logging: dbConfig.logging, // 是否启用 SQL 日志
           extra: dbConfig.extra, // 连接池额外配置
           namingStrategy: new SnakeNamingStrategy(), // 使用蛇形命名策略
-        };
+        }
       },
       inject: [ConfigService],
     }),
@@ -90,6 +90,6 @@ export class AppModule implements NestModule {
    */
   configure(consumer: MiddlewareConsumer): void {
     // 为所有路由应用日志中间件
-    consumer.apply(LoggingMiddleware).forRoutes('*');
+    consumer.apply(LoggingMiddleware).forRoutes('*')
   }
 }

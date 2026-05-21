@@ -1,6 +1,6 @@
-import { utilities as nestWinstonModuleUtilities } from 'nest-winston';
-import * as winston from 'winston';
-import DailyRotateFile = require('winston-daily-rotate-file');
+import { utilities as nestWinstonModuleUtilities } from 'nest-winston'
+import * as winston from 'winston'
+import DailyRotateFile = require('winston-daily-rotate-file')
 
 /**
  * Winston 日志配置
@@ -13,10 +13,10 @@ export const winstonConfig: winston.LoggerOptions = {
     winston.format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
     winston.format.colorize(),
     winston.format.printf((info) => {
-      const timestamp = (info.timestamp as string) ?? 'unknown';
-      const level = info.level ?? 'unknown';
-      const message = (info.message as string) ?? '';
-      return `${timestamp} ${level}: ${message}`;
+      const timestamp = (info.timestamp as string) ?? 'unknown'
+      const level = info.level ?? 'unknown'
+      const message = (info.message as string) ?? ''
+      return `${timestamp} ${level}: ${message}`
     }),
   ),
   transports: [
@@ -41,10 +41,10 @@ export const winstonConfig: winston.LoggerOptions = {
       format: winston.format.combine(
         winston.format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
         winston.format.printf((info) => {
-          const timestamp = (info.timestamp as string) ?? 'unknown';
-          const level = info.level ?? 'unknown';
-          const message = (info.message as string) ?? '';
-          return `${timestamp} ${level}: ${message}`;
+          const timestamp = (info.timestamp as string) ?? 'unknown'
+          const level = info.level ?? 'unknown'
+          const message = (info.message as string) ?? ''
+          return `${timestamp} ${level}: ${message}`
         }),
       ),
     }),
@@ -59,10 +59,10 @@ export const winstonConfig: winston.LoggerOptions = {
       format: winston.format.combine(
         winston.format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
         winston.format.printf((info) => {
-          const timestamp = (info.timestamp as string) ?? 'unknown';
-          const level = info.level ?? 'unknown';
-          const message = (info.message as string) ?? '';
-          return `${timestamp} ${level}: ${message}`;
+          const timestamp = (info.timestamp as string) ?? 'unknown'
+          const level = info.level ?? 'unknown'
+          const message = (info.message as string) ?? ''
+          return `${timestamp} ${level}: ${message}`
         }),
       ),
     }),
@@ -76,12 +76,12 @@ export const winstonConfig: winston.LoggerOptions = {
       format: winston.format.combine(
         winston.format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
         winston.format.printf((info) => {
-          const timestamp = (info.timestamp as string) ?? 'unknown';
-          const level = info.level ?? 'unknown';
-          const message = (info.message as string) ?? '';
-          return `${timestamp} ${level}: ${message}`;
+          const timestamp = (info.timestamp as string) ?? 'unknown'
+          const level = info.level ?? 'unknown'
+          const message = (info.message as string) ?? ''
+          return `${timestamp} ${level}: ${message}`
         }),
       ),
     }),
   ],
-};
+}

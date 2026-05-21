@@ -1,5 +1,5 @@
-import { Injectable } from '@nestjs/common';
-import { WinstonLogger } from 'nest-winston';
+import { Injectable } from '@nestjs/common'
+import { WinstonLogger } from 'nest-winston'
 
 /**
  * 日志服务
@@ -15,7 +15,7 @@ export class LoggerService {
    * @param context 上下文信息
    */
   error(message: string, context?: string): void {
-    this.logger.error(`${context || ''} - ${message}`);
+    this.logger.error(`${context || ''} - ${message}`)
   }
 
   /**
@@ -24,7 +24,7 @@ export class LoggerService {
    * @param context 上下文信息
    */
   warn(message: string, context?: string): void {
-    this.logger.warn(`${context || ''} - ${message}`);
+    this.logger.warn(`${context || ''} - ${message}`)
   }
 
   /**
@@ -33,7 +33,7 @@ export class LoggerService {
    * @param context 上下文信息
    */
   log(message: string, context?: string): void {
-    this.logger.log('info', `${context || ''} - ${message}`);
+    this.logger.log('info', `${context || ''} - ${message}`)
   }
 
   /**
@@ -42,7 +42,7 @@ export class LoggerService {
    * @param context 上下文信息
    */
   debug(message: string, context?: string): void {
-    this.logger.debug?.(`${context || ''} - ${message}`);
+    this.logger.debug?.(`${context || ''} - ${message}`)
   }
 
   /**
@@ -51,6 +51,6 @@ export class LoggerService {
    * @param context 上下文信息
    */
   verbose(message: string, context?: string): void {
-    this.logger.verbose?.(`${context || ''} - ${message}`);
+    this.logger.verbose?.(`${context || ''} - ${message}`)
   }
 }

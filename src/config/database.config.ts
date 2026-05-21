@@ -1,4 +1,4 @@
-import { registerAs } from '@nestjs/config';
+import { registerAs } from '@nestjs/config'
 
 /**
  * 数据库配置
@@ -19,4 +19,4 @@ export default registerAs('database', () => ({
     maxIdle: 10,
     idleTimeout: 60000,
   },
-}));
+}))

@@ -1,14 +1,14 @@
-import { Controller, Get } from '@nestjs/common';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { Controller, Get } from '@nestjs/common'
+import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger'
 
 /**
  * 健康检查响应接口
  */
 interface HealthResponse {
-  status: string;
-  timestamp: string;
-  uptime: number;
-  memoryUsage: NodeJS.MemoryUsage;
+  status: string
+  timestamp: string
+  uptime: number
+  memoryUsage: NodeJS.MemoryUsage
 }
 
 /**
@@ -31,6 +31,6 @@ export class HealthController {
       timestamp: new Date().toISOString(),
       uptime: process.uptime(),
       memoryUsage: process.memoryUsage(),
-    };
+    }
   }
 }

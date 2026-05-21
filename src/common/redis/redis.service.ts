@@ -1,6 +1,6 @@
-import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import Redis from 'ioredis';
+import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common'
+import { ConfigService } from '@nestjs/config'
+import Redis from 'ioredis'
 
 /**
  * Redis 服务
@@ -8,9 +8,9 @@ import Redis from 'ioredis';
  */
 @Injectable()
 export class RedisService implements OnModuleInit, OnModuleDestroy {
-  private readonly logger = new Logger(RedisService.name);
-  private client: Redis | null = null;
-  private enabled = false;
+  private readonly logger = new Logger(RedisService.name)
+  private client: Redis | null = null
+  private enabled = false
 
   constructor(private readonly configService: ConfigService) {}
 
@@ -18,22 +18,22 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
    * 模块初始化时连接 Redis
    */
   async onModuleInit(): Promise<void> {
-    this.enabled = (this.configService.get('redis.enabled') as boolean) === true;
+    this.enabled = (this.configService.get('redis.enabled') as boolean) === true
 
     if (!this.enabled) {
-      this.logger.log('Redis is disabled, skipping connection');
-      return;
+      this.logger.log('Redis is disabled, skipping connection')
+      return
     }
 
     try {
       const redisConfig = this.configService.get('redis') as {
-        host: string;
-        port: number;
-        password: string | undefined;
-        db: number;
-      };
+        host: string
+        port: number
+        password: string | undefined
+        db: number
+      }
 
-      this.logger.log(`Connecting to Redis at ${redisConfig.host}:${redisConfig.port}`);
+      this.logger.log(`Connecting to Redis at ${redisConfig.host}:${redisConfig.port}`)
 
       this.client = new Redis({
         host: redisConfig.host,
@@ -42,26 +42,26 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
         db: redisConfig.db,
         retryStrategy: (times: number) => {
           if (times > 3) {
-            return null;
+            return null
           }
-          return Math.min(times * 1000, 3000);
+          return Math.min(times * 1000, 3000)
         },
-      });
+      })
 
       this.client.on('error', (error: Error) => {
-        this.logger.error('Redis connection error:', error.message);
-      });
+        this.logger.error('Redis connection error:', error.message)
+      })
 
       this.client.on('connect', () => {
-        this.logger.log('Redis connected successfully');
-      });
+        this.logger.log('Redis connected successfully')
+      })
 
-      await this.client.ping();
-      this.logger.log('Redis health check passed');
+      await this.client.ping()
+      this.logger.log('Redis health check passed')
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      this.logger.error('Redis connection failed:', errorMessage);
-      throw new Error(`Failed to connect to Redis: ${errorMessage}`);
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+      this.logger.error('Redis connection failed:', errorMessage)
+      throw new Error(`Failed to connect to Redis: ${errorMessage}`)
     }
   }
 
@@ -70,8 +70,8 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
    */
   async onModuleDestroy(): Promise<void> {
     if (this.client) {
-      await this.client.quit();
-      this.logger.log('Redis connection closed');
+      await this.client.quit()
+      this.logger.log('Redis connection closed')
     }
   }
 
@@ -80,7 +80,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
    * @returns Redis 客户端或 null
    */
   getClient(): Redis | null {
-    return this.client;
+    return this.client
   }
 
   /**
@@ -88,7 +88,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
    * @returns boolean 是否可用
    */
   isAvailable(): boolean {
-    return this.enabled && this.client !== null;
+    return this.enabled && this.client !== null
   }
 
   /**
@@ -100,20 +100,20 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
    */
   async set(key: string, value: string, ttl?: number): Promise<boolean> {
     if (!this.client) {
-      return false;
+      return false
     }
 
     try {
       if (ttl) {
-        await this.client.setex(key, ttl, value);
+        await this.client.setex(key, ttl, value)
       } else {
-        await this.client.set(key, value);
+        await this.client.set(key, value)
       }
-      return true;
+      return true
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      this.logger.error(`Redis SET failed: ${key}`, errorMessage);
-      return false;
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+      this.logger.error(`Redis SET failed: ${key}`, errorMessage)
+      return false
     }
   }
 
@@ -124,15 +124,15 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
    */
   async get(key: string): Promise<string | null> {
     if (!this.client) {
-      return null;
+      return null
     }
 
     try {
-      return await this.client.get(key);
+      return await this.client.get(key)
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      this.logger.error(`Redis GET failed: ${key}`, errorMessage);
-      return null;
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+      this.logger.error(`Redis GET failed: ${key}`, errorMessage)
+      return null
     }
   }
 
@@ -143,16 +143,16 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
    */
   async del(key: string): Promise<boolean> {
     if (!this.client) {
-      return false;
+      return false
     }
 
     try {
-      await this.client.del(key);
-      return true;
+      await this.client.del(key)
+      return true
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      this.logger.error(`Redis DEL failed: ${key}`, errorMessage);
-      return false;
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+      this.logger.error(`Redis DEL failed: ${key}`, errorMessage)
+      return false
     }
   }
 }

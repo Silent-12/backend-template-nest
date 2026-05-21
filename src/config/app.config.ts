@@ -1,4 +1,4 @@
-import { registerAs } from '@nestjs/config';
+import { registerAs } from '@nestjs/config'
 
 /**
  * 应用配置
@@ -10,4 +10,4 @@ export default registerAs('app', () => ({
   apiPrefix: process.env.API_PREFIX || 'api/v1',
   jwtSecret: process.env.JWT_SECRET || 'default-secret',
   jwtExpiration: process.env.JWT_EXPIRATION || '1d',
-}));
+}))

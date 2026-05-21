@@ -1,25 +1,25 @@
-import { NestFactory, Reflector } from '@nestjs/core';
-import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import helmet from 'helmet';
-import { AppModule } from './app.module';
-import { DatabaseHealthService } from './common/database/database.health.service';
-import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
-import { HttpExceptionFilter } from './common/filters/http-exception.filter';
+import { NestFactory, Reflector } from '@nestjs/core'
+import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common'
+import { ConfigService } from '@nestjs/config'
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
+import helmet from 'helmet'
+import { AppModule } from './app.module'
+import { DatabaseHealthService } from './common/database/database.health.service'
+import { AllExceptionsFilter } from './common/filters/all-exceptions.filter'
+import { HttpExceptionFilter } from './common/filters/http-exception.filter'
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  const configService = app.get(ConfigService);
-  const reflector = app.get(Reflector);
+  const app = await NestFactory.create(AppModule)
+  const configService = app.get(ConfigService)
+  const reflector = app.get(Reflector)
 
   // 启用 Helmet 安全中间件
-  app.use(helmet());
+  app.use(helmet())
 
   // CORS 配置：仅开发/测试环境允许跨域
-  const nodeEnv = configService.get<string>('app.nodeEnv');
+  const nodeEnv = configService.get<string>('app.nodeEnv')
   if (nodeEnv === 'development' || nodeEnv === 'test') {
-    app.enableCors();
+    app.enableCors()
   }
 
   // 全局验证管道
@@ -32,40 +32,35 @@ async function bootstrap() {
         enableImplicitConversion: true,
       },
     }),
-  );
+  )
 
   // 全局异常过滤器
-  app.useGlobalFilters(new HttpExceptionFilter(), new AllExceptionsFilter());
+  app.useGlobalFilters(new HttpExceptionFilter(), new AllExceptionsFilter())
 
   // 全局序列化拦截器（自动转换 null 为 undefined）
-  app.useGlobalInterceptors(new ClassSerializerInterceptor(reflector));
+  app.useGlobalInterceptors(new ClassSerializerInterceptor(reflector))
 
   // Swagger API 文档配置（仅开发/测试环境启用）
   if (nodeEnv === 'development' || nodeEnv === 'test') {
-    const config = new DocumentBuilder()
-      .setTitle('NestJS Demo API')
-      .setDescription('NestJS 企业级项目 API 文档')
-      .setVersion('1.0')
-      .addBearerAuth()
-      .build();
+    const config = new DocumentBuilder().setTitle('NestJS Demo API').setDescription('NestJS 企业级项目 API 文档').setVersion('1.0').addBearerAuth().build()
 
-    const document = SwaggerModule.createDocument(app, config);
-    SwaggerModule.setup('api/docs', app, document);
+    const document = SwaggerModule.createDocument(app, config)
+    SwaggerModule.setup('api/docs', app, document)
   }
 
   // MySQL 连通性验证
-  const dbHealthService = app.get(DatabaseHealthService);
+  const dbHealthService = app.get(DatabaseHealthService)
   try {
-    await dbHealthService.checkConnection();
+    await dbHealthService.checkConnection()
   } catch (error: unknown) {
-    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-    console.error('Database connection check failed:', errorMessage);
-    process.exit(1);
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+    console.error('Database connection check failed:', errorMessage)
+    process.exit(1)
   }
 
-  const port = configService.get<number>('app.port') || 3000;
-  await app.listen(port);
+  const port = configService.get<number>('app.port') || 3000
+  await app.listen(port)
 
-  console.log(`Application is running on: http://localhost:${port}`);
+  console.log(`Application is running on: http://localhost:${port}`)
 }
-void bootstrap();
+void bootstrap()
