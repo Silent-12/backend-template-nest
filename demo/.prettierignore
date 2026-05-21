@@ -1,0 +1,4 @@
+**/dist/**
+**/node_modules/**
+**/.trae/**
+package-lock.json
