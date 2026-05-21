@@ -1,6 +1,6 @@
 import type { NamingStrategyInterface } from 'typeorm'
 import { DefaultNamingStrategy } from 'typeorm'
-import { snakeCase } from 'typeorm/util/StringUtils'
+import { snakeCase } from 'typeorm/util/StringUtils.js'
 
 /**
  * 蛇形命名策略

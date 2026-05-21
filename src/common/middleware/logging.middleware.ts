@@ -1,6 +1,6 @@
 import { Injectable, NestMiddleware, Logger } from '@nestjs/common'
 import { Request, Response, NextFunction } from 'express'
-import { generateTraceId } from '../utils/trace-id.util'
+import { generateTraceId } from '../utils/trace-id.util.js'
 
 /**
  * 请求日志中间件

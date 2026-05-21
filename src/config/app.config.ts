@@ -9,5 +9,5 @@ export default registerAs('app', () => ({
   port: parseInt(process.env.PORT || '3000', 10),
   apiPrefix: process.env.API_PREFIX || 'api/v1',
   jwtSecret: process.env.JWT_SECRET || 'default-secret',
-  jwtExpiration: process.env.JWT_EXPIRATION || '1d',
+  jwtExpiration: process.env.JWT_EXPIRATION || '7d',
 }))

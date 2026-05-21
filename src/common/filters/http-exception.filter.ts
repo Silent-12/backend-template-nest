@@ -1,17 +1,7 @@
 import { ExceptionFilter, Catch, ArgumentsHost, Logger } from '@nestjs/common'
 import { Request, Response } from 'express'
-import { generateTraceId } from '../utils/trace-id.util'
-
-/**
- * 统一异常响应接口
- */
-interface ErrorResponse {
-  statusCode: number
-  timestamp: string
-  path: string
-  message: string
-  traceId: string
-}
+import { createErrorResponse } from '../utils/error-response.util.js'
+import { generateTraceId } from '../utils/trace-id.util.js'
 
 /**
  * HTTP 异常过滤器
@@ -56,15 +46,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
       this.logger.error(`[${traceId}] HTTP Exception: ${message} at ${request.url}`, exception.stack)
     }
 
-    // 对外返回统一错误响应（不暴露详细错误）
-    const errorResponse: ErrorResponse = {
-      statusCode: status,
-      timestamp: new Date().toISOString(),
-      path: request.url,
-      message: message || '请求处理失败',
-      traceId,
-    }
-
+    const errorResponse = createErrorResponse(status, message || '请求处理失败', request.url)
     response.status(status).json(errorResponse)
   }
 }

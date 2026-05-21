@@ -9,7 +9,7 @@
     "isolatedModules": true, // 确保每个文件可独立转译，提升构建工具兼容性
     "allowSyntheticDefaultImports": true, // 允许从没有默认导出的模块进行默认导入
     // 输出配置
-    "declaration": true, // 生成对应的 .d.ts 类型声明文件
+    "declaration": false, // 生成对应的 .d.ts 类型声明文件
     "removeComments": true, // 编译时移除注释
     "sourceMap": false, // 不生成 .map 源映射文件
     "outDir": "./dist", // 编译输出目录

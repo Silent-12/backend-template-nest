@@ -2,6 +2,8 @@ import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/commo
 import { ConfigService } from '@nestjs/config'
 import Redis from 'ioredis'
 
+type RedisClient = Redis.default
+
 /**
  * Redis 服务
  * @description 封装 Redis 连接和操作，支持开关控制
@@ -9,7 +11,7 @@ import Redis from 'ioredis'
 @Injectable()
 export class RedisService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(RedisService.name)
-  private client: Redis | null = null
+  private client: RedisClient | null = null
   private enabled = false
 
   constructor(private readonly configService: ConfigService) {}
@@ -34,7 +36,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
       }
       this.logger.log(`Connecting to Redis at ${redisConfig.host}:${redisConfig.port}`)
 
-      this.client = new Redis({
+      this.client = new Redis.default({
         host: redisConfig.host,
         port: redisConfig.port,
         password: redisConfig.password || undefined,
@@ -78,7 +80,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
    * 获取 Redis 客户端实例
    * @returns Redis 客户端或 null
    */
-  getClient(): Redis | null {
+  getClient(): RedisClient | null {
     return this.client
   }
 

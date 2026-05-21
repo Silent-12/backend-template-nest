@@ -1,15 +1,6 @@
 import { Controller, Get } from '@nestjs/common'
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger'
-
-/**
- * 健康检查响应接口
- */
-interface HealthResponse {
-  status: string
-  timestamp: string
-  uptime: number
-  memoryUsage: NodeJS.MemoryUsage
-}
+import type { HealthResponse } from '../types/health.js'
 
 /**
  * 健康检查控制器
