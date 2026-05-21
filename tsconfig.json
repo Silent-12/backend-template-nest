@@ -28,5 +28,9 @@
     "noImplicitAny": true, // 禁止隐式 any 类型
     "strictBindCallApply": true, // 严格检查 bind、call、apply 方法
     "noFallthroughCasesInSwitch": true // 禁止 switch 语句的 case 穿透
-  }
+  },
+  "include": [
+    "src/**/*",
+    "commitlint.config.js"
+  ],
 }

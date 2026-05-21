@@ -32,7 +32,6 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
         password: string | undefined
         db: number
       }
-
       this.logger.log(`Connecting to Redis at ${redisConfig.host}:${redisConfig.port}`)
 
       this.client = new Redis({
@@ -49,7 +48,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
       })
 
       this.client.on('error', (error: Error) => {
-        this.logger.error('Redis connection error:', error.message)
+        this.logger.error('❌ Redis connection error:', error.message)
       })
 
       this.client.on('connect', () => {
@@ -60,7 +59,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
       this.logger.log('Redis health check passed')
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error'
-      this.logger.error('Redis connection failed:', errorMessage)
+      this.logger.error('❌ Redis connection failed:', errorMessage)
       throw new Error(`Failed to connect to Redis: ${errorMessage}`)
     }
   }
@@ -112,7 +111,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
       return true
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error'
-      this.logger.error(`Redis SET failed: ${key}`, errorMessage)
+      this.logger.error(`❌ Redis SET failed: ${key}`, errorMessage)
       return false
     }
   }
@@ -131,7 +130,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
       return await this.client.get(key)
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error'
-      this.logger.error(`Redis GET failed: ${key}`, errorMessage)
+      this.logger.error(`❌ Redis GET failed: ${key}`, errorMessage)
       return null
     }
   }
@@ -143,6 +142,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
    */
   async del(key: string): Promise<boolean> {
     if (!this.client) {
+      this.logger.warn('❌ Redis client is not available, cannot delete key')
       return false
     }
 
@@ -151,7 +151,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
       return true
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error'
-      this.logger.error(`Redis DEL failed: ${key}`, errorMessage)
+      this.logger.error(`❌ Redis DEL failed: ${key}`, errorMessage)
       return false
     }
   }

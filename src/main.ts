@@ -54,13 +54,13 @@ async function bootstrap() {
     await dbHealthService.checkConnection()
   } catch (error: unknown) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error'
-    console.error('Database connection check failed:', errorMessage)
+    console.error('❌ Database connection check failed:', errorMessage)
     process.exit(1)
   }
 
   const port = configService.get<number>('app.port') || 3000
   await app.listen(port)
 
-  console.log(`Application is running on: http://localhost:${port}`)
+  console.log(`✅ Application is running http://localhost:${port}`)
 }
 void bootstrap()
