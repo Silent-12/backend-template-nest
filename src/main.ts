@@ -45,7 +45,7 @@ async function main() {
   if (nodeEnv === 'development' || nodeEnv === 'test') {
     const config = new DocumentBuilder()
       .setTitle('Backend Template Nest API')
-      .setDescription('Backend Template Nest 企业级项目 API 文档')
+      .setDescription('Backend Template Nest  API 文档')
       .setVersion('1.0')
       .addBearerAuth()
       .build()
