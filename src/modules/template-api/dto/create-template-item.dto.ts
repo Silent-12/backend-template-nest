@@ -10,7 +10,7 @@ export class CreateTemplateItemDto {
   @ApiProperty({ description: '名称', example: '示例条目' })
   @IsString({ message: '名称必须是字符串' })
   @MaxLength(255, { message: '名称最多 255 个字符' })
-  name: string
+  name!: string
 
   @ApiPropertyOptional({ description: '描述', example: '这是一个示例描述' })
   @IsOptional()

@@ -11,49 +11,49 @@ export class TemplateItem {
    * 主键 ID
    */
   @PrimaryGeneratedColumn({ type: 'bigint', comment: '主键 ID' })
-  id: number
+  id!: number
 
   /**
    * 名称
    */
   @Column({ length: 255, comment: '名称' })
-  name: string
+  name!: string
 
   /**
    * 描述
    */
   @Column({ length: 500, nullable: true, comment: '描述' })
-  description: string
+  description!: string
 
   /**
    * 状态（active | inactive | archived）
    */
   @Column({ length: 50, default: 'active', comment: '状态（active | inactive | archived）' })
-  status: string
+  status!: string
 
   /**
    * 优先级（数值越大优先级越高）
    */
   @Column({ type: 'int', default: 0, comment: '优先级（数值越大优先级越高）' })
-  priority: number
+  priority!: number
 
   /**
    * 是否启用
    */
   @Column({ type: 'boolean', default: true, comment: '是否启用' })
-  isEnabled: boolean
+  isEnabled!: boolean
 
   /**
    * 创建时间（Unix 时间戳）
    */
   @Column({ type: 'int', comment: '创建时间（Unix 时间戳）' })
-  createdAt: number
+  createdAt!: number
 
   /**
    * 更新时间（Unix 时间戳）
    */
   @Column({ type: 'int', comment: '更新时间（Unix 时间戳）' })
-  updatedAt: number
+  updatedAt!: number
 
   @BeforeInsert()
   setCreatedAt(): void {

@@ -14,73 +14,73 @@ export class AccessLog {
    * 主键 ID
    */
   @PrimaryGeneratedColumn({ type: 'bigint', comment: '主键 ID' })
-  id: number
+  id!: number
 
   /**
    * 请求追踪 ID
    */
   @Column({ length: 255, comment: '请求追踪 ID' })
-  traceId: string
+  traceId!: string
 
   /**
    * HTTP 请求方法
    */
   @Column({ length: 255, comment: 'HTTP 请求方法' })
-  method: string
+  method!: string
 
   /**
    * 请求 URL
    */
   @Column({ length: 255, comment: '请求 URL' })
-  url: string
+  url!: string
 
   /**
    * HTTP 状态码
    */
   @Column({ type: 'int', comment: 'HTTP 状态码' })
-  statusCode: number
+  statusCode!: number
 
   /**
    * 请求处理耗时（毫秒）
    */
   @Column({ type: 'int', comment: '请求处理耗时（毫秒）' })
-  duration: number
+  duration!: number
 
   /**
    * 客户端 IP 地址
    */
   @Column({ length: 255, comment: '客户端 IP 地址' })
-  ip: string
+  ip!: string
 
   /**
    * 用户代理字符串
    */
   @Column({ length: 255, nullable: true, comment: '用户代理字符串' })
-  userAgent: string
+  userAgent!: string
 
   /**
    * 请求来源 URL
    */
   @Column({ length: 255, nullable: true, comment: '请求来源 URL' })
-  referer: string
+  referer!: string
 
   /**
    * 请求体内容（JSON 格式）
    */
   @Column({ type: 'longtext', nullable: true, comment: '请求体内容（JSON 格式）' })
-  requestBody: string
+  requestBody!: string
 
   /**
    * 响应体内容（JSON 格式）
    */
   @Column({ type: 'longtext', nullable: true, comment: '响应体内容（JSON 格式）' })
-  responseBody: string
+  responseBody!: string
 
   /**
    * 创建时间（Unix 时间戳）
    */
   @Column({ type: 'int', comment: '创建时间（Unix 时间戳）' })
-  createdAt: number
+  createdAt!: number
 
   @BeforeInsert()
   setCreatedAt(): void {
