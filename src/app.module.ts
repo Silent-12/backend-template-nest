@@ -12,6 +12,7 @@ import { DatabaseHealthService } from './common/database/database.health.service
 import { LoggingMiddleware } from './common/middleware/logging.middleware.js'
 import { RedisService } from './common/redis/redis.service.js'
 import { AccessLogModule } from './modules/access-log/access-log.module.js'
+import { TemplateApiModule } from './modules/template-api/template-api.module.js'
 import { HealthController } from './health/health.controller.js'
 import { DatabaseConfig } from './common/types/database.js'
 
@@ -86,6 +87,11 @@ const typeOrmModule = isMysqlEnabled
      * 注册 AccessLog 实体和 AccessLogService，提供 HTTP 请求日志持久化能力
      */
     AccessLogModule,
+    /**
+     * 模板 API 模块
+     * 提供标准 CRUD 模板，后续新增业务模块可复制此目录改名为新模块使用
+     */
+    TemplateApiModule,
   ].flat(),
   controllers: [HealthController], // 注册应用控制器
   providers: [DatabaseHealthService, RedisService], // 注册服务提供者
