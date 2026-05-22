@@ -14,6 +14,10 @@ async function main() {
   const configService = app.get(ConfigService)
   const reflector = app.get(Reflector)
 
+  // 设置全局路由前缀（仅在 API_PREFIX 配置非空时生效）
+  const apiPrefix = configService.get<string>('app.apiPrefix')
+  if (apiPrefix?.trim()) app.setGlobalPrefix(apiPrefix)
+
   // 启用 Helmet 安全中间件
   app.use(helmet())
 

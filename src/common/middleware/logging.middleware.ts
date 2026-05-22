@@ -1,16 +1,14 @@
-import { Injectable, NestMiddleware, Logger } from '@nestjs/common'
+import { Injectable, NestMiddleware } from '@nestjs/common'
 import { Request, Response, NextFunction } from 'express'
 import { generateTraceId } from '../utils/trace-id.util.js'
 import { AccessLogService } from '../../modules/access-log/access-log.service.js'
 
 /**
  * 请求日志中间件
- * @description 记录所有 HTTP 请求的基本信息，异步写入数据库，不修改原有数据
+ * @description 记录所有 HTTP 请求的基本信息，异步写入数据库，不打印控制台日志
  */
 @Injectable()
 export class LoggingMiddleware implements NestMiddleware {
-  private readonly logger = new Logger('HTTP')
-
   constructor(private readonly accessLogService: AccessLogService) {}
 
   /**
@@ -34,9 +32,6 @@ export class LoggingMiddleware implements NestMiddleware {
     res.on('finish', () => {
       const { statusCode } = res
       const duration = Date.now() - startTime
-
-      // 控制台日志
-      this.logger.log(`[${traceId}] ${method} ${originalUrl} ${statusCode} ${duration}ms - IP: ${ip} - UA: ${userAgent}`)
 
       // 异步写入数据库（不阻塞响应）
       void this.accessLogService.create({

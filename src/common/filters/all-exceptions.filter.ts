@@ -1,4 +1,4 @@
-import { ExceptionFilter, Catch, ArgumentsHost, HttpStatus, Logger } from '@nestjs/common'
+import { ExceptionFilter, Catch, ArgumentsHost, HttpStatus } from '@nestjs/common'
 import { Request, Response } from 'express'
 import { createErrorResponse } from '../utils/error-response.util.js'
 
@@ -8,8 +8,6 @@ import { createErrorResponse } from '../utils/error-response.util.js'
  */
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
-  private readonly logger = new Logger(AllExceptionsFilter.name)
-
   /**
    * 捕获并处理所有异常
    * @param exception 异常对象
@@ -20,7 +18,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const response = ctx.getResponse<Response>()
     const request = ctx.getRequest<Request>()
 
-    // 放行指定路径,直接响应 204 ,避免日志噪音
+    // 放行指定路径，直接响应 204 ,避免日志噪音
     const allowedPaths = ['/favicon.ico', '/']
     if (allowedPaths.includes(request.url)) {
       response.status(HttpStatus.NO_CONTENT).end()
@@ -28,12 +26,6 @@ export class AllExceptionsFilter implements ExceptionFilter {
     }
 
     const status = HttpStatus.INTERNAL_SERVER_ERROR
-    const message = exception instanceof Error ? exception.message : '未知错误'
-    const stack = exception instanceof Error ? exception.stack : ''
-
-    // 内部记录详细错误信息（包含堆栈）
-    this.logger.error(`Unhandled Exception: ${message} at ${request.url}`, stack)
-
     const errorResponse = createErrorResponse(status, '服务器内部错误', request.url)
     response.status(status).json(errorResponse)
   }
