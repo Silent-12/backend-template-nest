@@ -6,7 +6,6 @@ import helmet from 'helmet'
 import { AppModule } from './app.module.js'
 import { DatabaseHealthService } from './common/database/database.health.service.js'
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js'
-import { HttpExceptionFilter } from './common/filters/http-exception.filter.js'
 
 async function main() {
   // 初始化 Nest 应用实例
@@ -40,7 +39,7 @@ async function main() {
   )
 
   // 全局异常过滤器
-  app.useGlobalFilters(new HttpExceptionFilter(), new AllExceptionsFilter())
+  app.useGlobalFilters(new AllExceptionsFilter())
 
   // 全局序列化拦截器（自动转换 null 为 undefined）
   app.useGlobalInterceptors(new ClassSerializerInterceptor(reflector))

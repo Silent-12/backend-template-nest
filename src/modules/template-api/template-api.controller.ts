@@ -4,7 +4,7 @@ import { TemplateApiService } from './template-api.service.js'
 import { CreateTemplateItemDto } from './dto/create-template-item.dto.js'
 import { UpdateTemplateItemDto } from './dto/update-template-item.dto.js'
 import { QueryTemplateItemDto } from './dto/query-template-item.dto.js'
-import { ApiResponseDto } from './dto/api-response.dto.js'
+import { ApiResponseDto } from '../../common/dto/api-response.dto.js'
 import { PaginationMetaDto } from './dto/pagination-meta.dto.js'
 import { TemplateItem } from './entities/template-item.entity.js'
 
