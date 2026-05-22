@@ -3,7 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config'
 import { TypeOrmModule } from '@nestjs/typeorm'
 import { ThrottlerModule } from '@nestjs/throttler'
 import { config } from 'dotenv'
-import { resolve } from 'path'
+import { join, resolve } from 'path'
 import appConfig from './config/app.config.js'
 import databaseConfig from './config/database.config.js'
 import redisConfig from './config/redis.config.js'
@@ -39,6 +39,7 @@ const typeOrmRootModule = isMysqlEnabled
           database: dbConfig.database,
           synchronize: dbConfig.synchronize,
           logging: dbConfig.logging,
+          entities: [join(process.cwd(), 'dist', '**', '*.entity{.ts,.js}')],
           extra: dbConfig.extra,
           namingStrategy: new SnakeNamingStrategy(),
         }
