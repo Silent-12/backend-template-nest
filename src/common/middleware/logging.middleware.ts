@@ -3,6 +3,8 @@ import { Request, Response, NextFunction } from 'express'
 import { generateTraceId } from '../utils/trace-id.util.js'
 import { AccessLogService } from '../../modules/access-log/access-log.service.js'
 
+const MAX_BODY_LENGTH = 10240
+
 /**
  * 请求日志中间件
  * @description 记录所有 HTTP 请求的基本信息，异步写入数据库，不打印控制台日志
@@ -27,6 +29,16 @@ export class LoggingMiddleware implements NestMiddleware {
 
     const userAgent = headers['user-agent'] || null
     const referer = headers['referer'] || null
+    const requestBody = this.serializeBody(req.body)
+
+    const originalSend = res.send
+    let responseBody: string | undefined
+    res.send = function (this: Response, body: unknown): Response {
+      if (body !== undefined && body !== null) {
+        responseBody = typeof body === 'string' ? body : JSON.stringify(body)
+      }
+      return originalSend.call(this, body)
+    }
 
     // 监听响应完成事件
     res.on('finish', () => {
@@ -43,9 +55,27 @@ export class LoggingMiddleware implements NestMiddleware {
         ip: ip || '',
         userAgent: userAgent || undefined,
         referer: referer || undefined,
+        requestBody,
+        responseBody: responseBody ? responseBody.slice(0, MAX_BODY_LENGTH) : undefined,
       })
     })
 
     next()
+  }
+
+  /**
+   * 序列化请求体为字符串
+   * @description 将请求体序列化为 JSON 字符串，超长内容截断，失败返回 undefined
+   * @param body 请求体原始数据
+   * @returns 序列化后的字符串或 undefined
+   */
+  private serializeBody(body: unknown): string | undefined {
+    if (body === undefined || body === null) return undefined
+    try {
+      const str = typeof body === 'string' ? body : JSON.stringify(body)
+      return str.length > MAX_BODY_LENGTH ? str.slice(0, MAX_BODY_LENGTH) : str
+    } catch {
+      return undefined
+    }
   }
 }
