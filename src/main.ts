@@ -35,6 +35,7 @@ async function main() {
       transformOptions: {
         enableImplicitConversion: true,
       },
+      stopAtFirstError: true, // 遇到第一个验证错误时停止后续参数校验
     }),
   )
 
