@@ -11,6 +11,7 @@ import { SnakeNamingStrategy } from './config/database-naming-strategy.js'
 import { DatabaseHealthService } from './common/database/database.health.service.js'
 import { LoggingMiddleware } from './common/middleware/logging.middleware.js'
 import { RedisService } from './common/redis/redis.service.js'
+import { AccessLogModule } from './modules/access-log/access-log.module.js'
 import { HealthController } from './health/health.controller.js'
 import { DatabaseConfig } from './common/types/database.js'
 
@@ -80,6 +81,11 @@ const typeOrmModule = isMysqlEnabled
      * 配置 MySQL 数据库连接和选项（仅 MYSQL_ENABLED 为 true 时启用）
      */
     typeOrmModule,
+    /**
+     * 访问日志模块
+     * 注册 AccessLog 实体和 AccessLogService，提供 HTTP 请求日志持久化能力
+     */
+    AccessLogModule,
   ].flat(),
   controllers: [HealthController], // 注册应用控制器
   providers: [DatabaseHealthService, RedisService], // 注册服务提供者
