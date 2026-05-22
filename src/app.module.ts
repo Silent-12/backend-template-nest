@@ -22,10 +22,10 @@ config({ path: resolve(process.cwd(), '.env.local'), override: true })
 const isMysqlEnabled = process.env.MYSQL_ENABLED === 'true'
 
 /**
- * TypeORM 数据库模块工厂
- * @description 仅 MYSQL_ENABLED 为 true 时创建 TypeORM 连接配置
+ * TypeORM 数据库连接模块工厂
+ * @description 仅 MYSQL_ENABLED 为 true 时创建 TypeORM 根连接配置
  */
-const typeOrmModule = isMysqlEnabled
+const typeOrmRootModule = isMysqlEnabled
   ? TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => {
@@ -45,7 +45,7 @@ const typeOrmModule = isMysqlEnabled
       },
       inject: [ConfigService],
     })
-  : []
+  : null
 
 /**
  * 应用根模块
@@ -78,32 +78,40 @@ const typeOrmModule = isMysqlEnabled
       inject: [ConfigService],
     }),
     /**
-     * TypeORM 数据库模块
-     * 配置 MySQL 数据库连接和选项（仅 MYSQL_ENABLED 为 true 时启用）
+     * 数据库相关模块（条件化导入）
+     * 仅 MYSQL_ENABLED 为 true 时启用，所有依赖 TypeORM 的模块必须在此条件内导入，
+     * 否则在 MYSQL_ENABLED=false 时，Repository 无法注入 DataSource 会导致启动失败
      */
-    typeOrmModule,
-    /**
-     * 访问日志模块
-     * 注册 AccessLog 实体和 AccessLogService，提供 HTTP 请求日志持久化能力
-     */
-    AccessLogModule,
-    /**
-     * 模板 API 模块
-     * 提供标准 CRUD 模板，后续新增业务模块可复制此目录改名为新模块使用
-     */
-    TemplateApiModule,
-  ].flat(),
+    ...(isMysqlEnabled && typeOrmRootModule ? [typeOrmRootModule] : []),
+    ...(isMysqlEnabled
+      ? [
+          /**
+           * 访问日志模块
+           * 注册 AccessLog 实体和 AccessLogService，提供 HTTP 请求日志持久化能力
+           */
+          AccessLogModule,
+          /**
+           * 模板 API 模块
+           * 提供标准 CRUD 模板，后续新增业务模块可复制此目录改名为新模块使用
+           * 后续新增的数据库业务模块应添加在此数组内
+           */
+          TemplateApiModule,
+        ]
+      : []),
+  ],
   controllers: [HealthController], // 注册应用控制器
-  providers: [DatabaseHealthService, RedisService], // 注册服务提供者
+  providers: [DatabaseHealthService, RedisService], // 注册全局服务提供者
 })
 export class AppModule implements NestModule {
   /**
    * 配置中间件
-   * @param consumer 中间件消费者，用于注册和配置中间件 （仅在 HTTP_LOG_ENABLED 为 true 时启用）
+   * @param consumer 中间件消费者，用于注册和配置中间件 （仅在 HTTP_LOG_ENABLED 和 MYSQL_ENABLED 均为 true 时启用）
    */
   configure(consumer: MiddlewareConsumer): void {
     const httpLogEnabled = process.env.HTTP_LOG_ENABLED === 'true'
-    if (!httpLogEnabled) return
+    const mysqlEnabled = process.env.MYSQL_ENABLED === 'true'
+    // 仅在 HTTP 日志和数据库都启用时才注册日志中间件
+    if (!httpLogEnabled || !mysqlEnabled) return
     consumer.apply(LoggingMiddleware).forRoutes('*')
   }
 }
