@@ -25,7 +25,7 @@ export class ApiResponseDto<T = unknown> {
     this.message = message
     this.data = data
     this.timestamp = new Date().toISOString()
-    this.traceId = traceId
+    if (traceId !== undefined) this.traceId = traceId
   }
 
   /**

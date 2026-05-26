@@ -46,18 +46,19 @@ export class LoggingMiddleware implements NestMiddleware {
       const duration = Date.now() - startTime
 
       // 异步写入数据库（不阻塞响应）
-      void this.accessLogService.create({
+      const logData: Parameters<typeof this.accessLogService.create>[0] = {
         traceId,
         method,
         url: originalUrl,
         statusCode,
         duration,
         ip: ip || '',
-        userAgent: userAgent || undefined,
-        referer: referer || undefined,
-        requestBody,
-        responseBody: responseBody ? responseBody.slice(0, MAX_BODY_LENGTH) : undefined,
-      })
+      }
+      if (userAgent) logData.userAgent = userAgent
+      if (referer) logData.referer = referer
+      if (requestBody) logData.requestBody = requestBody
+      if (responseBody) logData.responseBody = responseBody.slice(0, MAX_BODY_LENGTH)
+      void this.accessLogService.create(logData)
     })
 
     next()
