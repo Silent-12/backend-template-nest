@@ -12,8 +12,8 @@
     "declaration": false, // 生成对应的 .d.ts 类型声明文件
     "removeComments": true, // 编译时移除注释
     "sourceMap": false, // 不生成 .map 源映射文件
+    "rootDir": "./src", // 输入文件根目录
     "outDir": "./dist", // 编译输出目录
-    "baseUrl": "./", // 解析非相对模块名的基准目录
     // TypeScript 特性配置
     "emitDecoratorMetadata": true, // 为装饰器生成元数据，NestJS 必需
     "experimentalDecorators": true, // 启用实验性装饰器，NestJS 必需
@@ -22,15 +22,14 @@
     // 增量编译配置
     "incremental": true, // 启用增量编译，提升重新编译速度
     // 严格类型检查配置
+    "strict": true, // 启用所有严格类型检查选项
     "skipLibCheck": true, // 跳过声明文件 (.d.ts) 的类型检查
-    "strictNullChecks": true, // 严格检查 null 和 undefined
     "forceConsistentCasingInFileNames": true, // 强制文件名大小写一致
-    "noImplicitAny": true, // 禁止隐式 any 类型
-    "strictBindCallApply": true, // 严格检查 bind、call、apply 方法
-    "noFallthroughCasesInSwitch": true // 禁止 switch 语句的 case 穿透
+    "noFallthroughCasesInSwitch": true, // 禁止 switch 语句的 case 穿透
+    "noUncheckedIndexedAccess": true, // 访问数组元素时添加 undefined 到类型中
+    "exactOptionalPropertyTypes": true, // 将可选属性视为仅包含 undefined 的类型
   },
   "include": [
     "src/**/*",
-    "commitlint.config.js"
   ],
 }
