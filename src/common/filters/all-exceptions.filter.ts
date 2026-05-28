@@ -45,6 +45,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
         const messageFromResponse = (exceptionResponse as Record<string, unknown>).message
         if (typeof messageFromResponse === 'string') {
           message = messageFromResponse
+        } else if (Array.isArray(messageFromResponse) && messageFromResponse.length && typeof messageFromResponse[0] === 'string') {
+          message = messageFromResponse[0]
         } else {
           message = getDefaultErrorMessage(status)
         }
