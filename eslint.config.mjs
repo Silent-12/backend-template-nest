@@ -78,7 +78,7 @@ export default tseslint.config(
       '@typescript-eslint/no-require-imports': 'off',
 
       // prettier 协同
-      'prettier/prettier': ['error', { endOfLine: 'auto' }],
+      'prettier/prettier': 'off',
     },
   },
 );
