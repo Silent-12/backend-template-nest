@@ -89,7 +89,16 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
    * @returns boolean 是否可用
    */
   isAvailable(): boolean {
-    return this.enabled && this.client !== null
+    return this.enabled && this.client?.status === 'ready'
+  }
+
+  /**
+   * 获取 Redis 连通性状态。
+   * @description Redis 启用后以 ioredis ready 状态判断连接是否可用。
+   * @returns Redis 是否已启用及是否可用
+   */
+  getStatus(): { enabled: boolean; available: boolean } {
+    return { enabled: this.enabled, available: this.isAvailable() }
   }
 
   /**
@@ -115,6 +124,25 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error'
       this.logger.error(`❌ Redis SET failed: ${key}`, errorMessage)
       return false
+    }
+  }
+
+  /**
+   * 仅在键不存在时写入 Redis。
+   * @description 使用 NX 与 EX 原子语义创建短期业务锁；Redis 不可用时降级放行。
+   * @param key Redis 键
+   * @param value Redis 值
+   * @param ttl 过期时间，单位秒
+   * @returns 是否成功写入或 Redis 不可用时的降级结果
+   */
+  async setIfAbsent(key: string, value: string, ttl: number): Promise<boolean> {
+    if (!this.client) return true
+    try {
+      return (await this.client.set(key, value, 'EX', ttl, 'NX')) === 'OK'
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+      this.logger.error(`Redis SET NX failed: ${key}`, errorMessage)
+      return true
     }
   }
 

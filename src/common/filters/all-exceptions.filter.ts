@@ -34,6 +34,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const traceId = generateTraceId()
     let status = HttpStatus.INTERNAL_SERVER_ERROR
     let message = getDefaultErrorMessage(HttpStatus.INTERNAL_SERVER_ERROR)
+    let data: unknown = null
 
     if (exception instanceof HttpException) {
       status = exception.getStatus()
@@ -50,6 +51,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
         } else {
           message = getDefaultErrorMessage(status)
         }
+        data = 'data' in exceptionResponse ? ((exceptionResponse as Record<string, unknown>).data ?? null) : null
       } else {
         message = getDefaultErrorMessage(status)
       }
@@ -61,7 +63,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       this.logger.error(`[${traceId}] 500 Unknown Exception at ${request.url}`, exception)
     }
 
-    const errorResponse = new ApiResponseDto(status, message, null, traceId)
+    const errorResponse = new ApiResponseDto(status, message, data, traceId)
     response.status(status).json(errorResponse)
   }
 }

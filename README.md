@@ -9,7 +9,7 @@
 - **🏗️ NestJS** - 渐进式 Node.js 框架
 - **🗄️ TypeORM** - ORM 框架，支持 MySQL 数据库
 - **⚡ Redis** - 缓存和会话存储
-- **📖 Swagger** - API 文档自动生成
+- **📖 Knife4j** - 基于 OpenAPI 的 API 文档界面
 - **📝 Winston** - 日志记录
 - **✨ ESLint + Prettier** - 代码规范和格式化
 - **🐶 Husky + lint-staged** - Git 钩子和代码提交检查
@@ -209,7 +209,7 @@ src/modules/template-api/
 #### 1. 创建模板条目
 
 ```http
-POST /api/v1/template-api
+POST /backend/v1/template-api
 Content-Type: application/json
 
 {
@@ -238,7 +238,7 @@ Content-Type: application/json
 #### 2. 分页查询模板列表
 
 ```http
-GET /api/v1/template-api?page=1&pageSize=10&name=示例
+GET /backend/v1/template-api?page=1&pageSize=10&name=示例
 ```
 
 **响应**：
@@ -271,7 +271,7 @@ GET /api/v1/template-api?page=1&pageSize=10&name=示例
 #### 3. 查询单条模板
 
 ```http
-GET /api/v1/template-api/1
+GET /backend/v1/template-api/1
 ```
 
 **响应**：
@@ -294,7 +294,7 @@ GET /api/v1/template-api/1
 #### 4. 更新模板条目
 
 ```http
-PUT /api/v1/template-api/1
+PUT /backend/v1/template-api/1
 Content-Type: application/json
 
 {
@@ -323,7 +323,7 @@ Content-Type: application/json
 #### 5. 删除模板条目
 
 ```http
-DELETE /api/v1/template-api/1
+DELETE /backend/v1/template-api/1
 ```
 
 **响应**：
@@ -350,9 +350,11 @@ DELETE /api/v1/template-api/1
 }
 ```
 
-### Swagger 文档 📖
+### Knife4j 文档 📖
 
-启动项目后，访问 `http://localhost:3000/api/docs` 查看自动生成的 API 文档。
+开发或测试环境启动项目后，访问 `http://localhost:3000/backend/doc.html` 查看自动生成的 API 文档。OpenAPI JSON 地址为 `http://localhost:3000/backend/api-json`。
+
+设置 `KNIFE4J_AUTH_ENABLED=true` 后，文档入口会使用 `KNIFE4J_USERNAME` 与 `KNIFE4J_PASSWORD` 进行 Basic Auth 保护。
 
 ## 快速开始 🚀
 
@@ -364,11 +366,17 @@ npm install
 
 ### 2. 配置环境变量 ⚙️
 
-复制 `.env.example` 为 `.env`，根据实际需求修改配置：
+复制 `.env.example` 为 `.env`，根据实际需求修改配置。模板默认 API 前缀为 `backend`，Controller 显式携带版本号，因此接口地址统一为 `/backend/v1/...`：
 
 ```bash
 cp .env.example .env
 ```
+
+启用 Redis 后可将 `THROTTLE_ENABLED=true` 打开全局 API 限流与未知路由防护。`UPLOAD_DIR` 指定静态上传目录，对外访问地址为 `/backend/uploads/...`。生产环境的跨域示例来源为 `https://www.example.com`，部署前应替换为实际域名。
+
+应用启动时会对已启用的 MySQL 与 Redis 执行 `ping`。开发和测试环境的 `/backend/v1/health` 会返回最近一次 MySQL 与 Redis 连通性状态；生产环境仅返回服务存活状态。
+
+新建数据库直接执行 `src/database/migrations/access_logs.sql`。
 
 ### 3. 启动开发服务器 ▶️
 
@@ -404,7 +412,7 @@ npm run start:prod
 - **缓存**：Redis + ioredis 5.x
 - **日志**：Winston + nest-winston
 - **验证**：class-validator + class-transformer
-- **文档**：@nestjs/swagger
+- **文档**：@nestjs/swagger + nestjs-knife4j-plus
 - **限流**：@nestjs/throttler
 - **安全**：helmet
 - **工具**：dayjs、reflect-metadata、rxjs

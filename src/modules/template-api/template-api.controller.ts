@@ -13,7 +13,7 @@ import { TemplateItem } from './entities/template-item.entity.js'
  * @description 提供模板条目的 RESTful 接口，演示 POST / GET / PUT / DELETE 标准用法，统一使用 ApiResponseDto 返回结构
  */
 @ApiTags('模板 API')
-@Controller('template-api')
+@Controller('v1/template-api')
 export class TemplateApiController {
   constructor(private readonly templateApiService: TemplateApiService) {}
 

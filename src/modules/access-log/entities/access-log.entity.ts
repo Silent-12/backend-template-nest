@@ -9,6 +9,7 @@ import dayjs from 'dayjs'
 @Index('idx_created_at', ['createdAt'])
 @Index('idx_status_code', ['statusCode'])
 @Index('idx_trace_id', ['traceId'])
+@Index('idx_source_created_at', ['source', 'createdAt'])
 export class AccessLog {
   /**
    * 主键 ID
@@ -51,6 +52,13 @@ export class AccessLog {
    */
   @Column({ length: 255, comment: '客户端 IP 地址' })
   ip!: string
+
+  /**
+   * 请求来源。
+   * @description 1=用户端，2=后台管理，3=外部回调或系统接口。
+   */
+  @Column({ type: 'tinyint', default: 1, comment: '请求来源：1=用户端 2=后台管理 3=外部回调/系统接口' })
+  source!: number
 
   /**
    * 用户代理字符串

@@ -1,9 +1,9 @@
 import { Injectable, NestMiddleware } from '@nestjs/common'
 import { Request, Response, NextFunction } from 'express'
 import { generateTraceId } from '../utils/trace-id.util.js'
+import { MAX_BODY_LENGTH } from '../constants/common-misc.constant.js'
+import { getClientIp } from '../utils/client-ip.util.js'
 import { AccessLogService } from '../../modules/access-log/access-log.service.js'
-
-const MAX_BODY_LENGTH = 10240
 
 /**
  * 请求日志中间件
@@ -21,7 +21,7 @@ export class LoggingMiddleware implements NestMiddleware {
    */
   use(req: Request, res: Response, next: NextFunction): void {
     const traceId = generateTraceId()
-    const { method, originalUrl, ip, headers } = req
+    const { method, originalUrl, headers } = req
     const startTime = Date.now()
 
     // 为请求添加 traceId，供后续处理使用
@@ -52,7 +52,8 @@ export class LoggingMiddleware implements NestMiddleware {
         url: originalUrl,
         statusCode,
         duration,
-        ip: ip || '',
+        ip: getClientIp(req),
+        source: this.resolveSource(originalUrl),
       }
       if (userAgent) logData.userAgent = userAgent
       if (referer) logData.referer = referer
@@ -62,6 +63,22 @@ export class LoggingMiddleware implements NestMiddleware {
     })
 
     next()
+  }
+
+  /**
+   * 解析访问日志来源。
+   * @description 依据规范化路由识别用户端、后台与 Webhook 请求。
+   * @param url 请求 URL
+   * @returns 访问日志来源值
+   */
+  private resolveSource(url: string): 1 | 2 | 3 {
+    const path = (url.split('?')[0] ?? '').replace(/^\/+|\/+$/g, '')
+    const prefix = (process.env.API_PREFIX ?? '').replace(/^\/+|\/+$/g, '')
+    const relativePath = prefix && path.startsWith(`${prefix}/`) ? path.slice(prefix.length + 1) : path
+    const businessPath = relativePath.replace(/^v\d+(?=\/|$)\/?/, '')
+    if (businessPath === 'admin' || businessPath.startsWith('admin/')) return 2
+    if (businessPath === 'webhooks' || businessPath.startsWith('webhooks/')) return 3
+    return 1
   }
 
   /**

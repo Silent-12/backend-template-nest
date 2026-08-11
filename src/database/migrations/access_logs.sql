@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS `access_logs` (
   `status_code`     INT          NOT NULL                 COMMENT 'HTTP 响应状态码',
   `duration`        INT          NOT NULL                 COMMENT '请求处理耗时（毫秒）',
   `ip`              VARCHAR(255) NOT NULL                 COMMENT '客户端 IP 地址（兼容 IPv6）',
+  `source`          TINYINT      NOT NULL DEFAULT 1       COMMENT '请求来源：1=用户端 2=后台管理 3=外部回调/系统接口',
   `user_agent`      VARCHAR(255) DEFAULT NULL             COMMENT '客户端 User-Agent',
   `referer`         VARCHAR(255) DEFAULT NULL             COMMENT '请求来源 Referer',
   `request_body`    LONGTEXT     DEFAULT NULL             COMMENT '请求体 JSON 字符串（脱敏后）',
@@ -21,5 +22,6 @@ CREATE TABLE IF NOT EXISTS `access_logs` (
   INDEX `idx_created_at`    (`created_at`),
   INDEX `idx_status_code`   (`status_code`),
   INDEX `idx_trace_id`      (`trace_id`),
+  INDEX `idx_source_created_at` (`source`, `created_at`),
   INDEX `idx_ip_created_at` (`ip`, `created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='HTTP 请求访问日志表';

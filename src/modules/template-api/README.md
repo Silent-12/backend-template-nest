@@ -81,7 +81,7 @@ template-api/
 | **作用** | 定义路由和 HTTP 方法（POST/GET/PUT/DELETE），配置 Swagger 文档 |
 | **必改** | 文件名 `template-api.controller.ts` → `xxx-api.controller.ts` |
 | **必改** | 类名 `TemplateApiController` → `XxxApiController` |
-| **必改** | `@Controller('template-api')` → 新路由前缀（如 `users`） |
+| **必改** | `@Controller('v1/template-api')` → 新路由前缀（如 `v1/users`） |
 | **必改** | `@ApiTags('模板 API')` → 新标签名（如 `用户管理`） |
 | **必改** | 所有 DTO import 路径和类型引用 |
 | **必改** | 所有 `@ApiResponse` 的 `type` 泛型参数 |
@@ -120,7 +120,7 @@ template-api/
    - `TemplateItem` → `Xxx`
 3. **修改实体**：编辑 `entities/xxx.entity.ts`，定义表名和字段
 4. **修改 DTO**：编辑 `dto/` 下三个业务 DTO，调整字段和校验规则
-5. **修改路由**：编辑 `xxx-api.controller.ts` 的 `@Controller('xxx')` 和 `@ApiTags`
+5. **修改路由**：编辑 `xxx-api.controller.ts` 的 `@Controller('v1/xxx')` 和 `@ApiTags`
 6. **修改消息**：编辑 `xxx-api.service.ts` 的成功/错误消息文案
 7. **注册模块**：在 `app.module.ts` 中 import 并添加到 `imports` 数组
 8. **验证编译**：运行 `npm run build` 确认无错误

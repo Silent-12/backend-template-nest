@@ -1,7 +1,8 @@
-import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common'
+import { MiddlewareConsumer, Module, NestModule, RequestMethod } from '@nestjs/common'
+import { APP_GUARD } from '@nestjs/core'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 import { TypeOrmModule } from '@nestjs/typeorm'
-import { ThrottlerModule } from '@nestjs/throttler'
+import { ThrottlerGuard, ThrottlerModule, ThrottlerStorage } from '@nestjs/throttler'
 import { config } from 'dotenv'
 import { join, resolve } from 'path'
 import appConfig from './config/app.config.js'
@@ -10,7 +11,12 @@ import redisConfig from './config/redis.config.js'
 import { SnakeNamingStrategy } from './config/database-naming-strategy.js'
 import { DatabaseHealthService } from './common/database/database.health.service.js'
 import { LoggingMiddleware } from './common/middleware/logging.middleware.js'
-import { RedisService } from './common/redis/redis.service.js'
+import { MissingRouteThrottleMiddleware } from './common/middleware/missing-route-throttle.middleware.js'
+import { RedisModule } from './common/redis/redis.module.js'
+import { RedisThrottlerStorageService } from './common/throttle/redis-throttler-storage.service.js'
+import { THROTTLE_POLICY } from './common/constants/throttle.constant.js'
+import { getIpThrottleTracker } from './common/utils/throttle-tracker.util.js'
+import { generateUserApiThrottleKey, shouldSkipUserApiThrottle } from './common/utils/throttle-request.util.js'
 import { AccessLogModule } from './modules/access-log/access-log.module.js'
 import { TemplateApiModule } from './modules/template-api/template-api.module.js'
 import { HealthController } from './health/health.controller.js'
@@ -70,14 +76,23 @@ const typeOrmRootModule = isMysqlEnabled
      */
     ThrottlerModule.forRootAsync({
       imports: [ConfigModule],
-      useFactory: () => [
-        {
-          ttl: 60000, // 时间窗口：60 秒
-          limit: 60, // 每个 IP 在时间窗口内最多请求 60 次
-        },
-      ],
+      useFactory: (configService: ConfigService) => ({
+        throttlers: [
+          {
+            ttl: THROTTLE_POLICY.USER_API_WINDOW_MS,
+            limit: THROTTLE_POLICY.USER_API_LIMIT,
+            blockDuration: THROTTLE_POLICY.USER_API_BLOCK_SECONDS * 1000,
+          },
+        ],
+        getTracker: getIpThrottleTracker,
+        generateKey: generateUserApiThrottleKey,
+        skipIf: (context: Parameters<typeof shouldSkipUserApiThrottle>[0]) =>
+          !(configService.get<boolean>('app.throttleEnabled') ?? false) || shouldSkipUserApiThrottle(context),
+        errorMessage: THROTTLE_POLICY.MESSAGE,
+      }),
       inject: [ConfigService],
     }),
+    RedisModule,
     /**
      * 数据库相关模块（条件化导入）
      * 仅 MYSQL_ENABLED 为 true 时启用，所有依赖 TypeORM 的模块必须在此条件内导入，
@@ -101,18 +116,29 @@ const typeOrmRootModule = isMysqlEnabled
       : []),
   ],
   controllers: [HealthController], // 注册应用控制器
-  providers: [DatabaseHealthService, RedisService], // 注册全局服务提供者
+  providers: [
+    DatabaseHealthService,
+    RedisThrottlerStorageService,
+    { provide: ThrottlerStorage, useExisting: RedisThrottlerStorageService },
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+  ],
 })
 export class AppModule implements NestModule {
   /**
    * 配置中间件
-   * @param consumer 中间件消费者，用于注册和配置中间件 （仅在 HTTP_LOG_ENABLED 和 MYSQL_ENABLED 均为 true 时启用）
+   * @description 按环境开关注册访问日志与未知路由限流中间件。
+   * @param consumer 中间件消费者
+   * @returns 无返回值
    */
   configure(consumer: MiddlewareConsumer): void {
     const httpLogEnabled = process.env.HTTP_LOG_ENABLED === 'true'
     const mysqlEnabled = process.env.MYSQL_ENABLED === 'true'
-    // 仅在 HTTP 日志和数据库都启用时才注册日志中间件
-    if (!httpLogEnabled || !mysqlEnabled) return
-    consumer.apply(LoggingMiddleware).forRoutes('*')
+    const throttleEnabled = process.env.THROTTLE_ENABLED === 'true'
+    if (httpLogEnabled && mysqlEnabled) {
+      consumer.apply(LoggingMiddleware).forRoutes({ path: '*path', method: RequestMethod.ALL })
+    }
+    if (throttleEnabled) {
+      consumer.apply(MissingRouteThrottleMiddleware).forRoutes({ path: '*path', method: RequestMethod.ALL })
+    }
   }
 }
