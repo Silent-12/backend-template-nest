@@ -5,7 +5,6 @@ import { registerAs } from '@nestjs/config'
  * @description 从环境变量加载数据库配置，支持 MySQL 开关控制
  */
 export default registerAs('database', () => ({
-  type: 'mysql',
   host: process.env.DB_HOST || 'localhost',
   port: parseInt(process.env.DB_PORT || '3306', 10),
   username: process.env.DB_USERNAME || 'root',

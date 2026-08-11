@@ -37,6 +37,4 @@ export default registerAs('app', () => ({
   knife4jUsername: readEnv('KNIFE4J_USERNAME'),
   knife4jPassword: readEnv('KNIFE4J_PASSWORD'),
   uploadDir: readEnv('UPLOAD_DIR', 'uploads'),
-  jwtSecret: readEnv('JWT_SECRET', 'default-secret'),
-  jwtExpiration: readEnv('JWT_EXPIRATION', '7d'),
 }))
