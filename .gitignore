@@ -21,7 +21,6 @@ pids
 /coverage
 
 # dotenv environment variables file
-.env
 .env*.local
 
 # Optional npm cache directory
