@@ -21,8 +21,7 @@ import { DefaultHttpStatusInterceptor } from './common/interceptors/default-http
 async function main(): Promise<void> {
   // 初始化 Nest 应用实例（Express 平台），保留原始请求体供验签类接口使用。
   const app = await NestFactory.create<NestExpressApplication>(AppModule, { rawBody: true })
-  // 生产部署假设只有一层可信反向代理，使用 hop 数解析 req.ip，避免直接信任请求头。
-  app.set('trust proxy', 1)
+  app.set('trust proxy', true)
 
   const configService = app.get(ConfigService)
   const reflector = app.get(Reflector)
@@ -51,7 +50,7 @@ async function main(): Promise<void> {
       : {}),
   }
   app.use(helmet(helmetOptions))
-  // 开发/测试环境允许任意来源，生产使用中性示例域名，部署时必须替换为实际来源。
+  // 开发/测试环境允许任意来源，部署时必须替换为实际来源。
   app.enableCors({
     origin: isNonProductionEnv ? true : ['https://www.example.com'],
     methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
