@@ -11,6 +11,7 @@ import { isAbsolute, join } from 'node:path'
 import { AppModule } from './app.module.js'
 import { DatabaseHealthService } from './common/database/database.health.service.js'
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js'
+import { DefaultHttpStatusInterceptor } from './common/interceptors/default-http-status.interceptor.js'
 
 /**
  * 应用启动入口。
@@ -69,6 +70,8 @@ async function main(): Promise<void> {
   )
   // 全局异常过滤器与序列化拦截器统一 API 响应结构。
   app.useGlobalFilters(new AllExceptionsFilter())
+  // 全局默认 HTTP 状态码拦截器
+  app.useGlobalInterceptors(new DefaultHttpStatusInterceptor())
   // 全局序列化拦截器（自动转换 null 为 undefined）
   app.useGlobalInterceptors(new ClassSerializerInterceptor(reflector))
 

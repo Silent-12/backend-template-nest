@@ -222,7 +222,7 @@ Content-Type: application/json
 
 ```json
 {
-  "code": 201,
+  "code": 200,
   "message": "创建成功",
   "data": {
     "id": 1,

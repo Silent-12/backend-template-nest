@@ -25,7 +25,7 @@ export class TemplateApiController {
    */
   @Post()
   @ApiOperation({ summary: '创建模板条目' })
-  @ApiResponse({ status: 201, description: '创建成功', type: ApiResponseDto })
+  @ApiResponse({ status: 200, description: '创建成功', type: ApiResponseDto })
   @ApiResponse({ status: 400, description: '参数校验失败' })
   async create(@Body() dto: CreateTemplateItemDto): Promise<ApiResponseDto<TemplateItem>> {
     return this.templateApiService.create(dto)
