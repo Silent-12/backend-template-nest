@@ -21,13 +21,13 @@ export class TemplateApiController {
    * 创建模板条目
    * @description POST 请求，支持请求体参数校验
    * @param dto 创建模板条目请求体
-   * @returns 统一响应包装的模板条目数据
+   * @returns 创建成功的空数据响应
    */
   @Post()
   @ApiOperation({ summary: '创建模板条目' })
   @ApiResponse({ status: 200, description: '创建成功', type: ApiResponseDto })
   @ApiResponse({ status: 400, description: '参数校验失败' })
-  async create(@Body() dto: CreateTemplateItemDto): Promise<ApiResponseDto<TemplateItem>> {
+  async create(@Body() dto: CreateTemplateItemDto): Promise<ApiResponseDto<null>> {
     return this.templateApiService.create(dto)
   }
 
@@ -64,7 +64,7 @@ export class TemplateApiController {
    * @description PUT 请求，支持 Path 参数 + Body 参数校验
    * @param id 模板条目 ID
    * @param dto 更新模板条目请求体
-   * @returns 统一响应包装的更新后模板条目数据
+   * @returns 更新成功的空数据响应
    */
   @Put(':id')
   @ApiOperation({ summary: '更新模板条目' })
@@ -72,7 +72,7 @@ export class TemplateApiController {
   @ApiResponse({ status: 200, description: '更新成功', type: ApiResponseDto })
   @ApiResponse({ status: 400, description: '参数校验失败' })
   @ApiResponse({ status: 404, description: '模板条目不存在' })
-  async update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateTemplateItemDto): Promise<ApiResponseDto<TemplateItem>> {
+  async update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateTemplateItemDto): Promise<ApiResponseDto<null>> {
     return this.templateApiService.update(id, dto)
   }
 

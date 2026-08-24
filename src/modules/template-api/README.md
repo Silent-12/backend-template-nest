@@ -142,6 +142,6 @@ template-api/
 
 | 场景 | `data` 内容 |
 |------|-------------|
-| 创建/查询/更新单条 | 实体对象 |
+| 创建/更新/删除 | `null` |
+| 查询单条 | 实体对象 |
 | 列表查询 | `{ list: [...], pagination: { page, pageSize, total, totalPages } }` |
-| 删除 | `null` |

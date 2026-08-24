@@ -224,13 +224,7 @@ Content-Type: application/json
 {
   "code": 200,
   "message": "创建成功",
-  "data": {
-    "id": 1,
-    "name": "示例模板",
-    "description": "这是一个示例模板条目",
-    "createdAt": "2026-05-22T10:00:00.000Z",
-    "updatedAt": "2026-05-22T10:00:00.000Z"
-  },
+  "data": null,
   "timestamp": 1716379200000
 }
 ```
@@ -309,13 +303,7 @@ Content-Type: application/json
 {
   "code": 200,
   "message": "更新成功",
-  "data": {
-    "id": 1,
-    "name": "更新后的模板名称",
-    "description": "更新后的描述",
-    "createdAt": "2026-05-22T10:00:00.000Z",
-    "updatedAt": "2026-05-22T10:05:00.000Z"
-  },
+  "data": null,
   "timestamp": 1716379500000
 }
 ```

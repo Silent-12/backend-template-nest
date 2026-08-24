@@ -25,12 +25,12 @@ export class TemplateApiService {
    * 创建模板条目
    * @description 根据 DTO 创建新的模板数据并持久化，返回统一响应包装
    * @param dto 创建模板条目请求体
-   * @returns 统一响应包装的创建成功的模板条目
+   * @returns 创建成功的空数据响应
    */
-  async create(dto: CreateTemplateItemDto): Promise<ApiResponseDto<TemplateItem>> {
+  async create(dto: CreateTemplateItemDto): Promise<ApiResponseDto<null>> {
     const item = this.templateItemRepository.create(dto)
-    const savedItem = await this.templateItemRepository.save(item)
-    return new ApiResponseDto(200, '创建成功', savedItem)
+    await this.templateItemRepository.save(item)
+    return new ApiResponseDto(200, '创建成功', null)
   }
 
   /**
@@ -82,16 +82,16 @@ export class TemplateApiService {
    * @description 根据 ID 更新模板数据，不存在则抛出 404，返回统一响应包装
    * @param id 模板条目 ID
    * @param dto 更新模板条目请求体
-   * @returns 统一响应包装的更新后模板条目数据
+   * @returns 更新成功的空数据响应
    */
-  async update(id: number, dto: UpdateTemplateItemDto): Promise<ApiResponseDto<TemplateItem>> {
+  async update(id: number, dto: UpdateTemplateItemDto): Promise<ApiResponseDto<null>> {
     const item = await this.templateItemRepository.findOneBy({ id })
     if (!item) {
       throw new NotFoundException(`模板条目 ID=${id} 不存在`)
     }
     Object.assign(item, dto)
-    const updatedItem = await this.templateItemRepository.save(item)
-    return new ApiResponseDto(200, '更新成功', updatedItem)
+    await this.templateItemRepository.save(item)
+    return new ApiResponseDto(200, '更新成功', null)
   }
 
   /**
