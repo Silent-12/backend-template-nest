@@ -5,7 +5,7 @@ description: 规范 NestJS + MySQL 项目的数据库设计、Entity、Migration
 
 # NestJS + MySQL 数据库设计规范
 
-本 Skill 用于规范 NestJS + MySQL 项目中的数据库设计、Entity、Migration、Repository、DAO、SQL 与 CRUD 操作，结合工程安全与长期维护要求形成通用规范。
+本 Skill 用于规范 NestJS + MySQL 项目中的数据库设计、Entity、Migration、Repository、DAO、SQL 与 CRUD 操作，结合工程安全与长期维护要求形成通用规范。数据库名称由项目环境配置提供，迁移目录、迁移历史和部署记录要求由项目 `AGENTS.md` 定义；执行前必须读取并遵守。
 
 ## 定位与触发
 
@@ -218,12 +218,11 @@ snapshot LONGTEXT NULL COMMENT '业务快照数据，JSON字符串'
 - Entity 必须与数据库设计保持一致；Migration 必须与 Entity 保持一致。
 - 禁止只改 Entity 不改 Migration，也禁止只改数据库不同步 Entity。
 - 新增 / 修改表时同步检查：主键、索引、字段类型、字段 COMMENT、表 COMMENT、`create_time` / `update_time` / `is_deleted`。
-- 涉及表结构变更时，按项目规则将 DDL/DML 提取至 `document/migrations/` 迁移文件并登记到 `document/deployment-change-record.md`。
 
 Entity 示例：
 
 ```ts
-@Entity('order')
+@Entity('order_item')
 export class OrderEntity {
   @PrimaryColumn({ type: 'varchar', length: 36, comment: '订单ID' })
   id: string;
@@ -253,7 +252,7 @@ export class OrderEntity {
 ## 标准建表示例
 
 ```sql
-CREATE TABLE `order` (
+CREATE TABLE `order_item` (
     id VARCHAR(36) NOT NULL COMMENT '订单ID',
     user_id VARCHAR(36) NOT NULL COMMENT '用户ID',
     order_no VARCHAR(64) NOT NULL COMMENT '订单编号',
@@ -321,8 +320,8 @@ CREATE TABLE `order` (
 1. 敏感业务禁止自增主键
 2. 金额统一 INT + 最小货币单位
 3. 时间统一 INT + 10 位 Unix 秒级时间戳
-4. 所有表必须 `create_time` / `update_time` / `is_deleted`
-5. 所有表、所有字段必须 COMMENT
+4. 所有业务表必须 `create_time` / `update_time` / `is_deleted`
+5. 所有业务表及其字段必须 COMMENT
 6. 字符串统一 VARCHAR，**禁止使用 CHAR**
 7. 快照统一 LONGTEXT，禁 JSON 类型
 8. 默认软删除，查询默认过滤 `is_deleted = 0`
