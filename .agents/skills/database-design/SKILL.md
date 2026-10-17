@@ -218,32 +218,46 @@ snapshot LONGTEXT NULL COMMENT '业务快照数据，JSON字符串'
 - Entity 必须与数据库设计保持一致；Migration 必须与 Entity 保持一致。
 - 禁止只改 Entity 不改 Migration，也禁止只改数据库不同步 Entity。
 - 新增 / 修改表时同步检查：主键、索引、字段类型、字段 COMMENT、表 COMMENT、`create_time` / `update_time` / `is_deleted`。
+- **Entity 注释规范**：
+  - **类级别**：使用 2 行 JSDoc，第一行为实体中文说明，第二行 `@description` 说明业务用途，行末不加句号。
+  - **属性字段级别**：统一使用字段上方的单行 `// 说明` 注释，严禁使用 3 行及以上的多行 JSDoc，避免纵向冗余膨胀；状态/枚举字段在单行内明确取值说明。
 
 Entity 示例：
 
 ```ts
-@Entity('order_item')
+/**
+ * 订单明细实体
+ * @description 订单明细数据实体，记录订单关联商品、金额及状态
+ */
+@Entity('order_item', { comment: '订单明细表' })
 export class OrderEntity {
+  // 订单 ID
   @PrimaryColumn({ type: 'varchar', length: 36, comment: '订单ID' })
-  id: string;
+  id!: string
 
+  // 用户 ID
   @Column({ name: 'user_id', type: 'varchar', length: 36, comment: '用户ID' })
-  userId: string;
+  userId!: string
 
+  // 订单金额，单位：分
   @Column({ name: 'amount', type: 'int', comment: '订单金额，单位：分' })
-  amount: number;
+  amount!: number
 
+  // 订单状态：1待支付，2已支付，3已取消
   @Column({ name: 'status', type: 'tinyint', unsigned: true, comment: '订单状态：1待支付，2已支付，3已取消' })
-  status: number;
+  status!: number
 
+  // 创建时间（Unix 秒级时间戳）
   @Column({ name: 'create_time', type: 'int', comment: '创建时间，Unix时间戳，单位：秒' })
-  createTime: number;
+  createTime!: number
 
+  // 更新时间（Unix 秒级时间戳）
   @Column({ name: 'update_time', type: 'int', comment: '更新时间，Unix时间戳，单位：秒' })
-  updateTime: number;
+  updateTime!: number
 
+  // 是否删除：0否，1是
   @Column({ name: 'is_deleted', type: 'tinyint', unsigned: true, default: 0, comment: '是否删除：0否，1是' })
-  isDeleted: number;
+  isDeleted!: number
 }
 ```
 
