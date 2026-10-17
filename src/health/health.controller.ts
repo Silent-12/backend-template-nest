@@ -20,8 +20,8 @@ export class HealthController {
   ) {}
 
   /**
-   * 查询服务健康状态。
-   * @description 生产环境仅暴露存活状态，其他环境额外返回运行信息与基础设施连通性。
+   * 查询服务健康状态
+   * @description 生产环境仅暴露存活状态，其他环境额外返回运行信息与基础设施连通性
    * @returns 统一健康状态响应
    */
   @Get()

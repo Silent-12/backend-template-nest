@@ -93,8 +93,8 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   }
 
   /**
-   * 获取 Redis 连通性状态。
-   * @description Redis 启用后以 ioredis ready 状态判断连接是否可用。
+   * 获取 Redis 连通性状态
+   * @description Redis 启用后以 ioredis ready 状态判断连接是否可用
    * @returns Redis 是否已启用及是否可用
    */
   getStatus(): { enabled: boolean; available: boolean } {
@@ -128,8 +128,8 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   }
 
   /**
-   * 仅在键不存在时写入 Redis。
-   * @description 使用 NX 与 EX 原子语义创建短期业务锁；Redis 不可用时降级放行。
+   * 仅在键不存在时写入 Redis
+   * @description 使用 NX 与 EX 原子语义创建短期业务锁；Redis 不可用时降级放行
    * @param key Redis 键
    * @param value Redis 值
    * @param ttl 过期时间，单位秒

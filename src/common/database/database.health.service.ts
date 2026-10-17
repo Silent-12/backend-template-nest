@@ -66,8 +66,8 @@ export class DatabaseHealthService {
   }
 
   /**
-   * 获取 MySQL 连通性状态。
-   * @description 返回最近一次启动连通性检查结果，禁用数据库时不视为连接失败。
+   * 获取 MySQL 连通性状态
+   * @description 返回最近一次启动连通性检查结果，禁用数据库时不视为连接失败
    * @returns MySQL 是否已启用及通过启动检查
    */
   getStatus(): { enabled: boolean; available: boolean } {

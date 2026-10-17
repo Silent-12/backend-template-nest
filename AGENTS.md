@@ -8,7 +8,7 @@
 # 通用规则
 
 - 当前模板技术栈为 NestJS、MySQL、Redis、TypeORM 与 TypeScript；调试命令必须兼容 Windows。
-- 新增或修改公共 API、Controller、Service、Entity 或复杂逻辑时，保留有效既有注释并使用 `/** */` JSDoc。JSDoc 应包含 `@description`；仅在存在参数时写 `@param`，仅在返回值需要说明时写 `@returns`。简单私有函数、构造函数、接口实现或可从上下文直接理解的代码可省略重复注释。
+- 新增或修改公共 API、Controller、Service、Entity 或复杂逻辑时，保留有效既有注释并使用 `/** */` JSDoc。JSDoc 应包含 `@description`；仅在存在参数时写 `@param`，仅在返回值需要说明时写 `@returns`。简单私有函数、构造函数、接口实现或可从上下文直接理解的代码可省略重复注释。多行 JSDoc 标题行与单行 `/** 说明 */` 行末不加句号；`@description` 行末不加句号，`@param`、`@returns` 行末不加句号。
 - 函数保持单一职责；在入口处对非法输入、异常状态和不满足条件提前返回或抛错，避免深层嵌套。
 - 新增跨模块常量前，先检索 `src/common/constants`。公共常量使用普通对象字面量和 JSDoc，禁止散落同义常量。
 - 详细异常只能写入产生异常的类或集中异常过滤器的 `Logger`；业务代码不得使用 `console`，启动脚本、CLI 或一次性诊断允许使用 `console.error/warn`。不得向接口响应透传原始错误、堆栈、SQL 或第三方响应细节。

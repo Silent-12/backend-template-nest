@@ -14,8 +14,8 @@ import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js'
 import { DefaultHttpStatusInterceptor } from './common/interceptors/default-http-status.interceptor.js'
 
 /**
- * 应用启动入口。
- * @description 创建 Express Nest 应用并注册安全、文档、静态资源和全局基础设施。
+ * 应用启动入口
+ * @description 创建 Express Nest 应用并注册安全、文档、静态资源和全局基础设施
  * @returns 应用启动完成后的空结果
  */
 async function main(): Promise<void> {
@@ -101,8 +101,8 @@ async function main(): Promise<void> {
 }
 
 /**
- * 配置 Knife4j 接口文档。
- * @description 在开发和测试环境注册 OpenAPI JSON、Knife4j UI 与可选 Basic Auth 保护。
+ * 配置 Knife4j 接口文档
+ * @description 在开发和测试环境注册 OpenAPI JSON、Knife4j UI 与可选 Basic Auth 保护
  * @param app Express Nest 应用
  * @param configService 配置服务
  * @param apiPrefix 规范化后的 API 前缀
@@ -125,7 +125,11 @@ function configureKnife4j(app: NestExpressApplication, configService: ConfigServ
     }
   }
   // OpenAPI 文档仍由 Nest Swagger 生成，Knife4j 仅替换交互界面。
-  const documentConfig = new DocumentBuilder().setTitle('Backend Template API').setDescription('Backend Template API documentation').setVersion('1.0').build()
+  const documentConfig = new DocumentBuilder()
+    .setTitle('Backend Template API')
+    .setDescription('Backend Template API documentation')
+    .setVersion('1.0')
+    .build()
   const document = SwaggerModule.createDocument(app, documentConfig)
   SwaggerModule.setup('api', app, document, { useGlobalPrefix: true, ui: false, jsonDocumentUrl: 'api-json' })
   void knife4jSetup(app, [{ name: 'Backend Template', url: '/api-json' }], apiPrefix || undefined)

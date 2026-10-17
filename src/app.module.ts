@@ -126,7 +126,7 @@ const typeOrmRootModule = isMysqlEnabled
 export class AppModule implements NestModule {
   /**
    * 配置中间件
-   * @description 按环境开关注册访问日志与未知路由限流中间件。
+   * @description 按环境开关注册访问日志与未知路由限流中间件
    * @param consumer 中间件消费者
    * @returns 无返回值
    */

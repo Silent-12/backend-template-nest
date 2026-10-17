@@ -54,8 +54,8 @@ export class AccessLog {
   ip!: string
 
   /**
-   * 请求来源。
-   * @description 1=用户端，2=后台管理，3=外部回调或系统接口。
+   * 请求来源
+   * @description 1=用户端，2=后台管理，3=外部回调或系统接口
    */
   @Column({ type: 'tinyint', default: 1, comment: '请求来源：1=用户端 2=后台管理 3=外部回调/系统接口' })
   source!: number

@@ -10,8 +10,8 @@ const declaredEnvKeys = (() => {
 })()
 
 /**
- * 读取环境变量。
- * @description 已在 .env 中声明的变量必须配置非空值，其他变量使用运行时值或回退值。
+ * 读取环境变量
+ * @description 已在 .env 中声明的变量必须配置非空值，其他变量使用运行时值或回退值
  * @param name 环境变量名称
  * @param fallback 默认值
  * @return 解析后的环境变量值

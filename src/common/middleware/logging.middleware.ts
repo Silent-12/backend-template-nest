@@ -66,8 +66,8 @@ export class LoggingMiddleware implements NestMiddleware {
   }
 
   /**
-   * 解析访问日志来源。
-   * @description 依据规范化路由识别用户端、后台与 Webhook 请求。
+   * 解析访问日志来源
+   * @description 依据规范化路由识别用户端、后台与 Webhook 请求
    * @param url 请求 URL
    * @returns 访问日志来源值
    */

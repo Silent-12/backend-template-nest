@@ -50,8 +50,8 @@ export class AccessLogService {
   }
 
   /**
-   * 截断字符串至数据库字段长度。
-   * @description 防止客户端请求头或 Referer 超长导致访问日志写入失败。
+   * 截断字符串至数据库字段长度
+   * @description 防止客户端请求头或 Referer 超长导致访问日志写入失败
    * @param value 原始字符串
    * @param maxLength 最大长度
    * @returns 截断后的字符串

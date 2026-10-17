@@ -6,9 +6,9 @@ import { getDefaultErrorMessage } from '../utils/error-message.util.js'
 
 /**
  * 全局异常过滤器
- * @description 捕获所有异常，返回统一的 ApiResponseDto 格式。
- * 默认返回通用错误提示，特定场景可在业务层抛出带自定义消息的 HttpException。
- * 详细错误信息记录在服务器日志中（包含 traceId 和堆栈）。
+ * @description 捕获所有异常，返回统一的 ApiResponseDto 格式
+ * 默认返回通用错误提示，特定场景可在业务层抛出带自定义消息的 HttpException
+ * 详细错误信息记录在服务器日志中（包含 traceId 和堆栈）
  */
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
